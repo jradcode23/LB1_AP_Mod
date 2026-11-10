@@ -817,8 +817,20 @@ public class Game
     // This function runs when the game sets the timer to max. It is used to determine if one of our messages was interupted and add it back to the queue.
     [Function(CallingConventions.Fastcall)]
     private delegate void HandleInterruptedMessage();
-    private static void OnHandleInterruptedMessage()
+    private static unsafe void OnHandleInterruptedMessage()
     {
+        bool isInShop;
+        lock (Mod.GameInstance!.StateLock)
+        {
+            isInShop = Mod.GameInstance!.isShopOpen;
+        }
+
+        byte* shopMenuSelectedAddress = (byte*)(Mod.BaseAddress + 0x5CCCE8);
+        if (*shopMenuSelectedAddress == 0 && isInShop)
+        {
+            return;
+        }
+        Mod.PrintToLog($"Interrupted Message Handled");
         HintSystem.HandleInterruptedMessage();
     }
 
@@ -830,8 +842,8 @@ public class Game
     public delegate void ShopItemSelected(int eax);
     private static unsafe void OnShopItemSelected(int eax)
     {
-        byte* shopMenuOpenedAddress = (byte*)(Mod.BaseAddress + 0x5CCCE8);
-        int shopMenuOpened = *shopMenuOpenedAddress;
+        byte* shopMenuSelectedAddress = (byte*)(Mod.BaseAddress + 0x5CCCE8);
+        int shopMenuOpened = *shopMenuSelectedAddress;
         int itemOffset = shopMenuOpened switch
         {
             1 => Shop.shopCharacters[eax],
