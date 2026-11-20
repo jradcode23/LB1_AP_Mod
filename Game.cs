@@ -717,6 +717,11 @@ public class Game
     public delegate void TrueSuperHero();
     private static void OnTrueSuperHero()
     {
+        if (Mod.LB1_AP!.SlotDataInstance!.TrueStatusSanity <= 0)
+        {
+            Mod.PrintToLog("True Status not Shuffled or not found");
+            return;
+        }
         int archiID = LevelHandler.ConvertLevelIDToArchiID();
         if (archiID != -1)
         {
