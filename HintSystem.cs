@@ -167,7 +167,7 @@ public class HintSystem
     {
 
         // The game draws UTF-8: accents in player and item names display as they are
-        var bytes = System.Text.Encoding.ASCII.GetBytes(newText + '\0');
+        var bytes = System.Text.Encoding.UTF8.GetBytes(newText + '\0');
 
         // Ensure that our message isn't too large to print.
         if (bytes.Length > MaxMessageLength)
