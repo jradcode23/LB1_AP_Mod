@@ -30,6 +30,7 @@ public class ArchipelagoHandler
     public static bool IsConnected;
     public static bool IsConnecting;
     public static readonly int gameOffset = 400000;
+    private static bool IsHooked;
 
     private Thread? _locationsThread;
     private Thread? _hintThread;
@@ -131,17 +132,10 @@ public class ArchipelagoHandler
             var scouting = Session.Locations.ScoutLocationsAsync(HintCreationPolicy.None, locationIDs);
             HintSystem.UpdateConnectionStatusText("Hooking, Please Wait");
             // Modify the game now that we are connected
-            bool isHooked = Mod.InitOnMenu();
+            IsHooked = Mod.InitOnMenu();
             // Store our slot name in game to access later
             // Mod.GameInstance!.PlayerName = Slot;
-            if (isHooked)
-            {
-                HintSystem.UpdateConnectionStatusText("Connected. Ready to Play");
-            }
-            else
-            {
-                HintSystem.UpdateConnectionStatusText("Failed To Hook");
-            }
+            UpdateNewGameText();
             EnsureBackgroundThreads();
             scouting.Wait();
             ScoutedLocations = scouting.Result;
@@ -163,6 +157,33 @@ public class ArchipelagoHandler
         var ids = new List<long>();
         ids.AddRange(Enumerable.Range(400000, Game.MaxItemID).Select(i => (long)i));
         return [.. ids];
+    }
+
+    // This function Updates the New Game Text to display the final status
+    // It compares the APWorld and Mod Versions as well as determines if we hooked properly
+    public static void UpdateNewGameText()
+    {
+        // Read the APWorld version in slot data
+        int APWorld = Mod.LB1_AP!.SlotDataInstance!.APWorldVersion;
+
+        // Read whether hooks are set up.
+        bool isHooked = IsHooked;
+
+        // Compare results and print over the new game text
+        bool versionAgree = Mod.ModVersion == APWorld;
+        if (isHooked && versionAgree)
+        {
+            HintSystem.UpdateConnectionStatusText("Ready to Play");
+        }
+        else if (!isHooked)
+        {
+            HintSystem.UpdateConnectionStatusText("Failed To Hook");
+        }
+        else if (!versionAgree)
+        {
+            HintSystem.UpdateConnectionStatusText($"Version Mismatch: AP: {APWorld}, Mod:{Mod.ModVersion}");
+            Mod.PrintToLog($"APWorld Version: {APWorld}, Mod Version: {Mod.ModVersion}");
+        }
     }
 
     /* 

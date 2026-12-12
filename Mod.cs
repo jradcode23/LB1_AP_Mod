@@ -49,6 +49,7 @@ public class Mod : ModBase // <= Do not Remove.
     public static ArchipelagoHandler? LB1_AP;
     public static Game? GameInstance;
     public static uint BaseAddress { get; private set; }
+    public const int ModVersion = 103;
     // public static uint Offset { get; private set; } = 0;
     // // These are the build timestampes from the COFF file. We use this to determine if the user is playing the steam/gog version.
     // private const uint GogTimeStamp = 1220609213;

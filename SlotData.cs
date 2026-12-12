@@ -14,6 +14,7 @@ public class SlotData(Dictionary<string, object> slotData)
     public int HushUnlockCondition => GetIntSlotValue("HushUnlockCondition");
     public int RasUnlockCondition => GetIntSlotValue("RasUnlockCondition");
     public int SimpleEpisodeCharacters => GetIntSlotValue("SimpleEpisodeCharacters");
+    public int APWorldVersion => GetIntSlotValue("APWorldVersion");
 
     private int GetIntSlotValue(string key)
     {
@@ -45,7 +46,7 @@ public class SlotData(Dictionary<string, object> slotData)
         Mod.PrintToLog($"HushUnlockCondition: {HushUnlockCondition}");
         Mod.PrintToLog($"RasUnlockCondition: {RasUnlockCondition}");
         Mod.PrintToLog($"SimpleEpisodeCharacters: {SimpleEpisodeCharacters}");
-
+        Mod.PrintToLog($"APWorld Version: {APWorldVersion}");
 
         if (EndGoal == -1 || MinikitSanity == -1 || MinikitsToWin == -1 || MinikitGrouping == -1 || LevelsToWin == -1 || TrueStatusSanity == -1 || CheaperShops == -1 || ShuffleHushAndRas == -1 || HushUnlockCondition == -1 || RasUnlockCondition == -1 || SimpleEpisodeCharacters == -1)
         {

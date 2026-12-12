@@ -502,8 +502,7 @@ public class Game
         // If going to menu, display connection status
         if (ecx == 0x0)
         {
-            string message = ArchipelagoHandler.IsConnected ? "Connected. Ready to Play" : "Connecting. Please wait";
-            HintSystem.UpdateConnectionStatusText(message);
+            ArchipelagoHandler.UpdateNewGameText();
         }
 
         // Check to see if the map we are on is the end of level status screen
@@ -835,7 +834,7 @@ public class Game
         {
             return;
         }
-        Mod.PrintToLog($"Interrupted Message Handled");
+        // Mod.PrintToLog($"Interrupted Message Handled");
         HintSystem.HandleInterruptedMessage();
     }
 
